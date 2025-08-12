@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lucky Air – Reservation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f172a; /* slate-900 */
+      --bg2:#1e293b; /* slate-800 */
+      --accent:#38bdf8; /* sky-400 */
+      --accent-2:#a78bfa; /* violet-400 */
+      --text:#e5e7eb; /* gray-200 */
+      --muted:#94a3b8; /* slate-400 */
+      --danger:#fca5a5; /* red-300 */
+      --glass-bg: rgba(255,255,255,0.08);
+      --glass-brd: rgba(255,255,255,0.25); 
+      --shadow: 0 10px 25px rgba(2, 6, 23, 0.45);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html,body { height:100%; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 1200px at -10% -10%, rgba(56,189,248,.25), transparent 60%),
+        radial-gradient(1000px 1000px at 110% 10%, rgba(167,139,250,.22), transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      display:flex; align-items:center; justify-content:center; padding:40px 16px;
+    }
+
+    .container { width:100%; max-width: 920px; }
+
+    .glass-card{
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-brd);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    h1{
+      margin:0 0 18px;
+      font-size: 28px;
+      letter-spacing: .2px;
+      display:flex; align-items:center; gap:10px;
+    }
+    h1 .badge{
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color:#0b1220;
+      font-weight: 700;
+    }
+
+    form{ display:grid; gap:18px; }
+
+    fieldset{
+      margin:0; padding:18px;
+      border-radius: 14px;
+      border: 1px dashed rgba(255,255,255,0.25);
+    }
+    legend{ color: var(--muted); padding:0 6px; font-size:13px; letter-spacing:.5px; }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap:14px 16px;
+    }
+    @media (max-width: 720px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    label{
+      display:block; font-size: 12px; color: var(--muted); margin-bottom: 6px;
+    }
+    input{
+      width:100%;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(15,23,42,0.35);
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    input::placeholder{ color: #9aa6b2; }
+    input:focus{
+      border-color: rgba(56,189,248,.7);
+      box-shadow: 0 0 0 3px rgba(56,189,248,.25);
+      background: rgba(15,23,42,0.45);
+    }
+
+    .errors{
+      background: rgba(239,68,68,0.08);
+      border:1px solid rgba(248,113,113,0.4);
+      color: var(--danger);
+      padding:12px 14px; border-radius: 12px; font-size: 14px;
+    }
+    .errors ul{ margin:8px 0 0 18px; }
+
+    .actions{
+      display:flex; gap:12px; justify-content:flex-end; margin-top: 6px;
+    }
+    .btn{
+      appearance:none; border:0; cursor:pointer;
+      padding: 12px 18px; border-radius: 12px; font-weight: 600;
+      transition: transform .06s ease, box-shadow .2s ease, opacity .2s ease;
+    }
+    .btn-primary{
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color:#0b1220; box-shadow: 0 10px 18px rgba(56,189,248,0.2);
+    }
+    .btn-primary:hover{ transform: translateY(-1px); }
+    .btn-ghost{
+      background: transparent; color: var(--text);
+      border:1px solid rgba(255,255,255,0.25);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="glass-card">
+      <h1>
+        ✈️ Lucky Air – Reservation
+      </h1>
+
+      <form th:action="@{/reserve}" th:object="${reservation}" method="post">
+        <fieldset>
+          <legend>FLIGHT</legend>
+          <div class="grid">
+            <div>
+              <label for="flightNumber">Flight #</label>
+              <input id="flightNumber" th:field="*{flightNumber}" placeholder="e.g., LA123" />
+            </div>
+            <div>
+              <label for="seats">Seats</label>
+              <input id="seats" th:field="*{seats}" type="number" min="1" placeholder="1" />
+            </div>
+            <div>
+              <label for="origin">Origin</label>
+              <input id="origin" th:field="*{origin}" placeholder="Toronto (YYZ)" />
+            </div>
+            <div>
+              <label for="destination">Destination</label>
+              <input id="destination" th:field="*{destination}" placeholder="Vancouver (YVR)" />
+            </div>
+            <div>
+              <label for="travelDate">Travel Date (YYYY-MM-DD)</label>
+              <input id="travelDate" th:field="*{travelDate}" placeholder="2025-09-01" />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>CUSTOMER</legend>
+          <div class="grid">
+            <div>
+              <label for="firstName">First Name</label>
+              <input id="firstName" th:field="*{customer.firstName}" placeholder="Alex" />
+            </div>
+            <div>
+              <label for="lastName">Last Name</label>
+              <input id="lastName" th:field="*{customer.lastName}" placeholder="Chen" />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" th:field="*{customer.email}" placeholder="alex@example.com" />
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" th:field="*{customer.phone}" placeholder="+1 416 555 0199" />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>PAYMENT</legend>
+          <div class="grid">
+            <div>
+              <label for="method">Method</label>
+              <input id="method" th:field="*{payment.method}" placeholder="CARD / CASH / INTERAC" />
+            </div>
+            <div>
+              <label for="amount">Amount</label>
+              <input id="amount" th:field="*{payment.amount}" step="0.01" placeholder="120.00" />
+            </div>
+            <div>
+              <label for="currency">Currency</label>
+              <input id="currency" th:field="*{payment.currency}" value="CAD" placeholder="CAD" />
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Validation errors -->
+        <div class="errors" th:if="${#fields.hasErrors('*')}">
+          <strong>Please correct the errors:</strong>
+          <ul>
+            <li th:each="e : ${#fields.errors('*')}" th:text="${e}"></li>
+          </ul>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-ghost" th:href="@{/}">Reset</a>
+          <button class="btn btn-primary" type="submit">Submit Reservation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

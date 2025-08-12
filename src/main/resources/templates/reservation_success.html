@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reservation Saved</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f172a; --bg2:#1e293b; --text:#e5e7eb; --muted:#94a3b8;
+      --accent:#38bdf8; --accent-2:#a78bfa;
+      --glass-bg: rgba(255,255,255,0.08); --glass-brd: rgba(255,255,255,0.25);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--text);
+      background:
+        radial-gradient(1200px 1200px at -10% -10%, rgba(56,189,248,.25), transparent 60%),
+        radial-gradient(1000px 1000px at 110% 10%, rgba(167,139,250,.22), transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      display:flex; align-items:center; justify-content:center; padding:40px 16px;
+    }
+    .card{
+      max-width:720px; width:100%;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      background: var(--glass-bg); border:1px solid var(--glass-brd);
+      border-radius:16px; padding:28px; box-shadow:0 10px 25px rgba(2,6,23,.45);
+    }
+    h2{ margin:0 0 12px; font-size:28px; }
+    .sub{ color: var(--muted); margin-bottom: 18px; }
+    .kv{ display:grid; grid-template-columns: 180px 1fr; gap:10px 16px; }
+    .k{ color: var(--muted); }
+    .v{ font-weight:600; }
+    .actions{ display:flex; justify-content:flex-end; margin-top: 22px; gap:12px; }
+    .btn{
+      appearance:none; border:0; cursor:pointer;
+      padding:12px 18px; border-radius:12px; font-weight:600;
+    }
+    .btn-primary{
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color:#0b1220;
+    }
+    .btn-ghost{
+      background: transparent; color: var(--text);
+      border:1px solid rgba(255,255,255,0.25);
+      text-decoration: none; display:inline-flex; align-items:center;
+    }
+    @media (max-width:640px){ .kv{ grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>✅ Reservation Created</h2>
+    <div class="sub">Your booking has been saved. Details below:</div>
+
+    <div class="kv">
+      <div class="k">Reservation ID</div>
+      <div class="v" th:text="${reservation.id}">123</div>
+
+      <div class="k">Flight</div>
+      <div class="v" th:text="${reservation.flightNumber}">LA123</div>
+
+      <div class="k">Route</div>
+      <div class="v">
+        <span th:text="${reservation.origin}">YYZ</span>
+        →
+        <span th:text="${reservation.destination}">YVR</span>
+      </div>
+
+      <div class="k">Travel Date</div>
+      <div class="v" th:text="${reservation.travelDate}">2025-09-01</div>
+
+      <div class="k">Seats</div>
+      <div class="v" th:text="${reservation.seats}">1</div>
+
+      <div class="k">Customer</div>
+      <div class="v">
+        <span th:text="${reservation.customer.firstName}">Alex</span>
+        <span th:text="${reservation.customer.lastName}">Chen</span>
+        (<span th:text="${reservation.customer.email}">alex@example.com</span>)
+      </div>
+
+      <div class="k">Payment</div>
+      <div class="v">
+        <span th:text="${reservation.payment.amount}">120.00</span>
+        <span th:text="${reservation.payment.currency}">CAD</span>
+        via <span th:text="${reservation.payment.method}">CARD</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-ghost" th:href="@{/}">Create another</a>
+      <a class="btn btn-primary" th:href="@{/}">Back to form</a>
+    </div>
+  </div>
+</body>
+</html>
